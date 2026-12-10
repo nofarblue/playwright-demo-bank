@@ -1,0 +1,17 @@
+{
+  "name": "playwright-demo-bank",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "playwright:install": "playwright install"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  },
+  "dependencies": {
+    "@harness/ai-test-sdk": "0.0.1-alpha.1"
+  }
+}

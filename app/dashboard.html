@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DemoBank - Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <span class="brand">DemoBank</span>
+    <button id="logout" data-testid="logout">Log out</button>
+  </div>
+
+  <div class="grid">
+    <div class="widget" data-testid="balance-widget">
+      <h3>Account balance</h3>
+      <div class="balance-amount" data-testid="balance-amount">$12,480.55</div>
+    </div>
+
+    <div class="widget" data-testid="transactions-widget">
+      <h3>Recent transactions</h3>
+      <table data-testid="transactions-table">
+        <tbody>
+          <tr>
+            <td>Grocery Mart</td>
+            <td class="amount-negative">-$54.20</td>
+          </tr>
+          <tr>
+            <td>Payroll deposit</td>
+            <td class="amount-positive">+$3,200.00</td>
+          </tr>
+          <tr>
+            <td>Electric Co.</td>
+            <td class="amount-negative">-$88.10</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="widget" data-testid="threat-widget">
+      <h3>Threat activity</h3>
+      <div class="bars">
+        <div class="bar" style="height: 30%"></div>
+        <div class="bar" style="height: 55%"></div>
+        <div class="bar" style="height: 20%"></div>
+        <div class="bar" style="height: 70%"></div>
+        <div class="bar" style="height: 40%"></div>
+      </div>
+      <div class="threat-count" data-testid="threat-count">12 blocked attempts</div>
+    </div>
+
+    <div class="widget" data-testid="approvals-widget">
+      <h3>Pending approvals</h3>
+      <ul class="approval-list" id="approval-list" data-testid="approval-list">
+        <li data-testid="approval-item">
+          <input type="checkbox" class="toggle" />
+          <span>Wire transfer to Acme Supplies - $4,500</span>
+        </li>
+        <li data-testid="approval-item">
+          <input type="checkbox" class="toggle" />
+          <span>Increase daily ATM limit</span>
+        </li>
+      </ul>
+      <div class="new-approval-row">
+        <input type="text" class="new-approval" placeholder="New approval request" />
+        <button id="add-approval">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

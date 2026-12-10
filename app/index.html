@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DemoBank - Sign in</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="center-screen">
+    <div class="card">
+      <div class="logo">DemoBank</div>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" autocomplete="username" />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" autocomplete="current-password" />
+
+      <p class="error" id="error" data-testid="login-error"></p>
+
+      <button id="submit">Sign in</button>
+
+      <p class="hint">
+        Demo credentials: <strong>jsmith@demo.io</strong> /
+        <strong>Demo123!</strong>
+      </p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
