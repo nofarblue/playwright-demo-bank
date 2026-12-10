@@ -1,0 +1,40 @@
+pipeline:
+  name: Playwright Demo Bank
+  identifier: Playwright_Demo_Bank
+  projectIdentifier: default_project
+  orgIdentifier: default
+  stages:
+    - id: Build_and_Test
+      name: Build and Test
+      clone:
+        enabled: true
+        ref:
+          type: branch
+          name: test/reliable-tests
+        # TODO: pw_sarthak_test currently points at shubham-harness/Playwright-test.
+        # Repoint this connector (or swap in a new one) to nofarblue/playwright-demo-bank.
+        connector: pw_sarthak_test
+      steps:
+        - name: pw_test
+          id: pw_test
+          template:
+            uses: runPlaywrightTests
+            with:
+              skip_browser_install: false
+              debug: false
+              channel: ""
+              video: "on"
+              upload_artifacts: all
+              screenshots: "on"
+              headless: true
+              force_install: false
+              trace: "on"
+      platform:
+        os: linux
+        arch: amd64
+      runtime:
+        kubernetes:
+          namespace: harness-delegate-ng
+          connector: k8s
+        delegate:
+          - pzerosanity
